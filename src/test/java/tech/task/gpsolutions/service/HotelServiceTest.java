@@ -110,4 +110,65 @@ class HotelServiceTest {
         Assertions.assertEquals("14:00", dto.arrivalTime().getCheckIn());
         Assertions.assertEquals(10, dto.amenities().size());
     }
+
+    @Test
+    void searchHotels_shouldReturnArray() {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setId(1L);
+        hotelEntity.setName("DoubleTree by Hilton Minsk");
+        hotelEntity.setDescription("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...");
+
+        AddressEntity addressEntity = new AddressEntity();
+        addressEntity.setHouseNumber(9);
+        addressEntity.setStreet("Pobediteley Avenue");
+        addressEntity.setCity("Minsk");
+        addressEntity.setPostCode("220004");
+        addressEntity.setCountry("Belarus");
+        hotelEntity.setAddress(addressEntity);
+
+        Contact contact = new Contact();
+        contact.setPhone("+375 17 309-80-00");
+        contact.setEmail("doubletreeminsk.info@hilton.com");
+        hotelEntity.setContact(contact);
+
+        List<String> amenities = List.of(
+                "Free parking",
+                "Free WiFi",
+                "Non-smoking rooms",
+                "Concierge",
+                "On-site restaurant",
+                "Fitness center",
+                "Pet-friendly rooms",
+                "Room service",
+                "Business center",
+                "Meeting rooms");
+        hotelEntity.setAmenities(amenities);
+
+        Mockito.when(repository.searchHotels(
+                        hotelEntity.getName(),
+                        hotelEntity.getBrand(),
+                        addressEntity.getCity(),
+                        addressEntity.getCountry(),
+                        amenities))
+                .thenReturn(List.of(hotelEntity));
+
+        List<HotelDto> hotels = service.searchHotels(
+                hotelEntity.getName(),
+                hotelEntity.getBrand(),
+                hotelEntity.getAddress().getCity(),
+                hotelEntity.getAddress().getCountry(),
+                amenities
+        );
+
+        Assertions.assertEquals(1, hotels.size());
+        Mockito.verify(repository, Mockito.times(1)).searchHotels(
+                hotelEntity.getName(),
+                hotelEntity.getBrand(),
+                hotelEntity.getAddress().getCity(),
+                hotelEntity.getAddress().getCountry(),
+                amenities
+        );
+        Assertions.assertEquals("+375 17 309-80-00", hotelEntity.getContact().getPhone());
+        Assertions.assertEquals("220004", hotelEntity.getAddress().getPostCode());
+    }
 }

@@ -27,4 +27,19 @@ public class HotelService {
         HotelEntity hotelEntity = repository.findHotelEntityById(id);
         return DtoMapper.hotelEntityToDetailsDto(hotelEntity);
     }
+
+    public List<HotelDto> searchHotels(String name, String brand, String city,
+                                       String country, List<String> amenities) {
+        List<HotelEntity> hotels = repository.searchHotels(
+                name != null && !name.isEmpty() ? name : null,
+                brand != null && !brand.isEmpty() ? brand : null,
+                city != null && !city.isEmpty() ? city : null,
+                country != null && !country.isEmpty() ? country : null,
+                amenities != null && !amenities.isEmpty() ? amenities : null
+        );
+
+        return hotels.stream()
+                .map(DtoMapper::hotelEntityToDto)
+                .collect(Collectors.toList());
+    }
 }

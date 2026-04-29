@@ -1,12 +1,8 @@
 package tech.task.gpsolutions.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelDto;
 import tech.task.gpsolutions.service.HotelService;
@@ -21,13 +17,20 @@ public class HotelController {
 
     @GetMapping("/hotels")
     public ResponseEntity<List<HotelDto>> allHotels() {
-        List<HotelDto> hotels = service.getAllHotels();
-        return new ResponseEntity<>(hotels, HttpStatus.OK);
+        return ResponseEntity.ok(service.getAllHotels());
     }
 
     @GetMapping("/hotels/{id}")
     public ResponseEntity<HotelDetailsDto> hotel(@PathVariable Long id) {
-        HotelDetailsDto dto = service.getHotelById(id);
-        return new ResponseEntity<>(dto, HttpStatus.OK);
+        return ResponseEntity.ok(service.getHotelById(id));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<HotelDto>> searchHotel(@RequestParam(required = false) String name,
+                                                      @RequestParam(required = false) String brand,
+                                                      @RequestParam(required = false) String city,
+                                                      @RequestParam(required = false) String country,
+                                                      @RequestParam(required = false) List<String> amenities) {
+        return ResponseEntity.ok(service.searchHotels(name, brand, city, country, amenities));
     }
 }

@@ -113,4 +113,30 @@ public class HotelControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$.amenities.size()").value(10))
                 .andExpect(MockMvcResultMatchers.jsonPath("$.amenities[1]").value("Free WiFi"));
     }
+
+    @Test
+    void searchHotels() throws Exception {
+        HotelDto dto = new HotelDto(
+                1L,
+                "DoubleTree by Hilton Minsk",
+                "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",
+                "9 Pobediteley Avenue, Minsk, 220004, Belarus",
+                "+375 17 309-80-00"
+        );
+
+        Mockito.when(service.searchHotels(
+                        null,
+                        null,
+                        null,
+                        null,
+                        null))
+                .thenReturn(List.of(dto));
+
+        mvc.perform(MockMvcRequestBuilders.get("/property-view/search")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$").isArray())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.length()").value(1))
+                .andExpect(MockMvcResultMatchers.jsonPath("$[0].address").value("9 Pobediteley Avenue, Minsk, 220004, Belarus"));
+    }
 }
