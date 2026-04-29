@@ -10,7 +10,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
-import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.dto.HotelSummaryDto;
 import tech.task.gpsolutions.entity.AddressEntity;
 import tech.task.gpsolutions.entity.embedded.ArrivalTime;
 import tech.task.gpsolutions.entity.embedded.Contact;
@@ -29,14 +29,14 @@ public class HotelControllerTest {
 
     @Test
     void hotel_shouldReturnArray() throws Exception {
-        HotelDto dto1 = new HotelDto(
+        HotelSummaryDto dto1 = new HotelSummaryDto(
                 1L,
                 "DoubleTree by Hilton Minsk",
                 "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",
                 "9 Pobediteley Avenue, Minsk, 220004, Belarus",
                 "+375 17 309-80-00"
         );
-        HotelDto dto2 = new HotelDto(
+        HotelSummaryDto dto2 = new HotelSummaryDto(
                 2L,
                 "DoubleTree by Hilton Minsk",
                 "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",
@@ -116,7 +116,7 @@ public class HotelControllerTest {
 
     @Test
     void searchHotels() throws Exception {
-        HotelDto dto = new HotelDto(
+        HotelSummaryDto dto = new HotelSummaryDto(
                 1L,
                 "DoubleTree by Hilton Minsk",
                 "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",

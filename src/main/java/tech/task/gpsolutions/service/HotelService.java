@@ -3,7 +3,7 @@ package tech.task.gpsolutions.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
-import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.dto.HotelSummaryDto;
 import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 import tech.task.gpsolutions.util.DtoMapper;
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class HotelService {
     private final HotelH2Repository repository;
 
-    public List<HotelDto> getAllHotels() {
+    public List<HotelSummaryDto> getAllHotels() {
         List<HotelEntity> hotels = repository.findAll();
         return hotels.stream()
                 .map(DtoMapper::hotelEntityToDto)
@@ -28,8 +28,8 @@ public class HotelService {
         return DtoMapper.hotelEntityToDetailsDto(hotelEntity);
     }
 
-    public List<HotelDto> searchHotels(String name, String brand, String city,
-                                       String country, List<String> amenities) {
+    public List<HotelSummaryDto> searchHotels(String name, String brand, String city,
+                                              String country, List<String> amenities) {
         List<HotelEntity> hotels = repository.searchHotels(
                 name != null && !name.isEmpty() ? name : null,
                 brand != null && !brand.isEmpty() ? brand : null,

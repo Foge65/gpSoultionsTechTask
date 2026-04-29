@@ -8,7 +8,7 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
-import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.dto.HotelSummaryDto;
 import tech.task.gpsolutions.entity.AddressEntity;
 import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.entity.embedded.ArrivalTime;
@@ -47,7 +47,7 @@ class HotelServiceTest {
 
         Mockito.when(repository.findAll()).thenReturn(List.of(hotelEntity));
 
-        List<HotelDto> hotels = service.getAllHotels();
+        List<HotelSummaryDto> hotels = service.getAllHotels();
 
         Assertions.assertEquals(1, hotels.size());
         Assertions.assertEquals(1L, hotels.getFirst().id());
@@ -152,7 +152,7 @@ class HotelServiceTest {
                         amenities))
                 .thenReturn(List.of(hotelEntity));
 
-        List<HotelDto> hotels = service.searchHotels(
+        List<HotelSummaryDto> hotels = service.searchHotels(
                 hotelEntity.getName(),
                 hotelEntity.getBrand(),
                 hotelEntity.getAddress().getCity(),

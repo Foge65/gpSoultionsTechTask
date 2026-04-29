@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
-import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.dto.HotelSummaryDto;
 import tech.task.gpsolutions.service.HotelService;
 
 import java.util.List;
@@ -16,7 +16,7 @@ public class HotelController {
     private final HotelService service;
 
     @GetMapping("/hotels")
-    public ResponseEntity<List<HotelDto>> allHotels() {
+    public ResponseEntity<List<HotelSummaryDto>> allHotels() {
         return ResponseEntity.ok(service.getAllHotels());
     }
 
@@ -26,11 +26,11 @@ public class HotelController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<HotelDto>> searchHotel(@RequestParam(required = false) String name,
-                                                      @RequestParam(required = false) String brand,
-                                                      @RequestParam(required = false) String city,
-                                                      @RequestParam(required = false) String country,
-                                                      @RequestParam(required = false) List<String> amenities) {
+    public ResponseEntity<List<HotelSummaryDto>> searchHotel(@RequestParam(required = false) String name,
+                                                             @RequestParam(required = false) String brand,
+                                                             @RequestParam(required = false) String city,
+                                                             @RequestParam(required = false) String country,
+                                                             @RequestParam(required = false) List<String> amenities) {
         return ResponseEntity.ok(service.searchHotels(name, brand, city, country, amenities));
     }
 }

@@ -1,6 +1,6 @@
 package tech.task.gpsolutions.dto;
 
-public record HotelDto(
+public record HotelSummaryDto(
         Long id,
         String name,
         String description,

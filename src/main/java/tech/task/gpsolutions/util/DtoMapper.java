@@ -1,12 +1,12 @@
 package tech.task.gpsolutions.util;
 
 import tech.task.gpsolutions.dto.HotelDetailsDto;
-import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.dto.HotelSummaryDto;
 import tech.task.gpsolutions.entity.HotelEntity;
 
 public class DtoMapper {
-    public static HotelDto hotelEntityToDto(HotelEntity entity) {
-        return new HotelDto(
+    public static HotelSummaryDto hotelEntityToDto(HotelEntity entity) {
+        return new HotelSummaryDto(
                 entity.getId(),
                 entity.getName(),
                 entity.getDescription(),
