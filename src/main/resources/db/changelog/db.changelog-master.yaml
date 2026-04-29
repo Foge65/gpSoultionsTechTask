@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-address-table.yaml
+  - include:
+      file: db/changelog/changes/002-create-hotel-table.yaml
+  - include:
+      file: db/changelog/changes/003-create-amenities-table.yaml
+  - include:
+      file: db/changelog/changes/004-insert-hotel-data.yaml
+  - include:
+      file: db/changelog/changes/005-add-indexes.yaml

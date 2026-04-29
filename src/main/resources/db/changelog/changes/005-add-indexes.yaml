@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005
+      author: dev
+      changes:
+        - createIndex:
+            tableName: hotel
+            indexName: idx_hotel_name
+            columns:
+              - column:
+                  name: name
+        - createIndex:
+            tableName: hotel
+            indexName: idx_hotel_brand
+            columns:
+              - column:
+                  name: brand
+        - createIndex:
+            tableName: address
+            indexName: idx_address_city
+            columns:
+              - column:
+                  name: city
+        - createIndex:
+            tableName: address
+            indexName: idx_address_country
+            columns:
+              - column:
+                  name: country
+        - createIndex:
+            tableName: hotel_amenities
+            indexName: idx_amenity
+            columns:
+              - column:
+                  name: amenity
