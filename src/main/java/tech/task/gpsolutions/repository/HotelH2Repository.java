@@ -12,4 +12,6 @@ public interface HotelH2Repository extends JpaRepository<HotelEntity, Long> {
 
     @NullMarked
     List<HotelEntity> findAll();
+
+    HotelEntity findHotelEntityById(Long id);
 }

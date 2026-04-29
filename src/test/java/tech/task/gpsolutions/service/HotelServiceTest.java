@@ -7,9 +7,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelDto;
 import tech.task.gpsolutions.entity.AddressEntity;
 import tech.task.gpsolutions.entity.HotelEntity;
+import tech.task.gpsolutions.entity.embedded.ArrivalTime;
 import tech.task.gpsolutions.entity.embedded.Contact;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 
@@ -51,5 +53,61 @@ class HotelServiceTest {
         Assertions.assertEquals(1L, hotels.getFirst().id());
         Assertions.assertEquals("+375 17 309-80-00", hotels.getFirst().phone());
         Mockito.verify(repository, Mockito.times(1)).findAll();
+    }
+
+    @Test
+    void getHotelById_shouldReturnDto() {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setId(1L);
+        hotelEntity.setName("DoubleTree by Hilton Minsk");
+        hotelEntity.setDescription("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...");
+        hotelEntity.setBrand("Hilton");
+
+        AddressEntity addressEntity = new AddressEntity();
+        addressEntity.setHouseNumber(9);
+        addressEntity.setStreet("Pobediteley Avenue");
+        addressEntity.setCity("Minsk");
+        addressEntity.setCountry("Belarus");
+        addressEntity.setPostCode("220004");
+        hotelEntity.setAddress(addressEntity);
+
+        Contact contact = new Contact();
+        contact.setPhone("+375 17 309-80-00");
+        contact.setEmail("doubletreeminsk.info@hilton.com");
+        hotelEntity.setContact(contact);
+
+        ArrivalTime arrivalTime = new ArrivalTime();
+        arrivalTime.setCheckIn("14:00");
+        arrivalTime.setCheckOut("12:00");
+        hotelEntity.setArrivalTime(arrivalTime);
+
+        List<String> amenities = List.of(
+                "Free parking",
+                "Free WiFi",
+                "Non-smoking rooms",
+                "Concierge",
+                "On-site restaurant",
+                "Fitness center",
+                "Pet-friendly rooms",
+                "Room service",
+                "Business center",
+                "Meeting rooms");
+        hotelEntity.setAmenities(amenities);
+
+        Mockito.when(repository.findHotelEntityById(hotelEntity.getId())).thenReturn(hotelEntity);
+
+        HotelDetailsDto dto = service.getHotelById(1L);
+
+        Assertions.assertEquals(1, hotelEntity.getId());
+        Mockito.verify(repository, Mockito.times(1)).findHotelEntityById(1L);
+        Assertions.assertEquals(1, dto.id());
+        Assertions.assertEquals("DoubleTree by Hilton Minsk", dto.name());
+        Assertions.assertEquals("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...", dto.description());
+        Assertions.assertEquals("Hilton", dto.brand());
+        Assertions.assertEquals(9, dto.address().getHouseNumber());
+        Assertions.assertEquals("Pobediteley Avenue", dto.address().getStreet());
+        Assertions.assertEquals("+375 17 309-80-00", dto.contacts().getPhone());
+        Assertions.assertEquals("14:00", dto.arrivalTime().getCheckIn());
+        Assertions.assertEquals(10, dto.amenities().size());
     }
 }

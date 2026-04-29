@@ -9,7 +9,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.entity.AddressEntity;
+import tech.task.gpsolutions.entity.embedded.ArrivalTime;
+import tech.task.gpsolutions.entity.embedded.Contact;
 import tech.task.gpsolutions.service.HotelService;
 
 import java.util.List;
@@ -52,5 +56,61 @@ public class HotelControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$[0].address").value("9 Pobediteley Avenue, Minsk, 220004, Belarus"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$[0].phone").value("+375 17 309-80-00"))
                 .andExpect(MockMvcResultMatchers.jsonPath("$[1].id").value(2));
+    }
+
+    @Test
+    void hotelDetails_shouldReturnObject() throws Exception {
+        AddressEntity addressEntity = new AddressEntity();
+        addressEntity.setId(1L);
+        addressEntity.setHouseNumber(9);
+        addressEntity.setStreet("Pobediteley Avenue");
+        addressEntity.setCity("Minsk");
+        addressEntity.setCountry("Belarus");
+        addressEntity.setPostCode("220004");
+
+        Contact contacts = new Contact();
+        contacts.setPhone("+375 17 309-80-00");
+        contacts.setEmail("doubletreeminsk.info@hilton.com");
+
+        ArrivalTime arrivalTime = new ArrivalTime();
+        arrivalTime.setCheckIn("14:00");
+        arrivalTime.setCheckOut("12:00");
+
+        List<String> amenities = List.of("Free parking",
+                "Free WiFi",
+                "Non-smoking rooms",
+                "Concierge",
+                "On-site restaurant",
+                "Fitness center",
+                "Pet-friendly rooms",
+                "Room service",
+                "Business center",
+                "Meeting rooms");
+
+        HotelDetailsDto dto = new HotelDetailsDto(
+                1L,
+                "DoubleTree by Hilton Minsk",
+                "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",
+                "Hilton",
+                addressEntity,
+                contacts,
+                arrivalTime,
+                amenities
+        );
+
+        Mockito.when(service.getHotelById(1L)).thenReturn(dto);
+
+        mvc.perform(MockMvcRequestBuilders.get("/property-view/hotels/{id}", 1L)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$").isMap())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.id").value(1L))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.name").value("DoubleTree by Hilton Minsk"))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.address.id").value(1))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.address.houseNumber").value(9))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.contacts.phone").value("+375 17 309-80-00"))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.arrivalTime.checkIn").value("14:00"))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.amenities.size()").value(10))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.amenities[1]").value("Free WiFi"));
     }
 }

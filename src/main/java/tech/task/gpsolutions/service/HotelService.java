@@ -2,6 +2,7 @@ package tech.task.gpsolutions.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelDto;
 import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.repository.HotelH2Repository;
@@ -20,5 +21,10 @@ public class HotelService {
         return hotels.stream()
                 .map(DtoMapper::hotelEntityToDto)
                 .collect(Collectors.toList());
+    }
+
+    public HotelDetailsDto getHotelById(Long id) {
+        HotelEntity hotelEntity = repository.findHotelEntityById(id);
+        return DtoMapper.hotelEntityToDetailsDto(hotelEntity);
     }
 }
