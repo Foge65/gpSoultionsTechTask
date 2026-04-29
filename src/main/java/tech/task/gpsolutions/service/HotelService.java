@@ -1,0 +1,24 @@
+package tech.task.gpsolutions.service;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.entity.HotelEntity;
+import tech.task.gpsolutions.repository.HotelH2Repository;
+import tech.task.gpsolutions.util.DtoMapper;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+public class HotelService {
+    private final HotelH2Repository repository;
+
+    public List<HotelDto> getAllHotels() {
+        List<HotelEntity> hotels = repository.findAll();
+        return hotels.stream()
+                .map(DtoMapper::hotelEntityToDto)
+                .collect(Collectors.toList());
+    }
+}

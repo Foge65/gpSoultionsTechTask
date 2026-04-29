@@ -1,0 +1,17 @@
+package tech.task.gpsolutions.util;
+
+import tech.task.gpsolutions.dto.HotelDto;
+import tech.task.gpsolutions.entity.HotelEntity;
+
+public class DtoMapper {
+    public static HotelDto hotelEntityToDto(HotelEntity entity) {
+        return new HotelDto(
+                entity.getId(),
+                entity.getName(),
+                entity.getDescription(),
+                entity.getAddress().getHouseNumber() + " " + entity.getAddress().getStreet() + ", " +
+                        entity.getAddress().getCity() + ", " + entity.getAddress().getPostCode() + ", " +
+                        entity.getAddress().getCountry(),
+                entity.getContact().getPhone());
+    }
+}
