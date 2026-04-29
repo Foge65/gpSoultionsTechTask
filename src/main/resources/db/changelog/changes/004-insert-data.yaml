@@ -8,11 +8,8 @@ databaseChangeLog:
             tableName: address
             columns:
               - column:
-                  name: id
-                  value: 1
-              - column:
                   name: house_number
-                  value: 9
+                  value: "9"
               - column:
                   name: street
                   value: "Pobediteley Avenue"
@@ -29,9 +26,6 @@ databaseChangeLog:
         - insert:
             tableName: hotel
             columns:
-              - column:
-                  name: id
-                  value: 1
               - column:
                   name: name
                   value: "DoubleTree by Hilton Minsk"
@@ -62,7 +56,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Free parking"
@@ -71,7 +65,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Free WiFi"
@@ -80,7 +74,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Non-smoking rooms"
@@ -89,7 +83,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Concierge"
@@ -98,7 +92,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "On-site restaurant"
@@ -107,7 +101,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Fitness center"
@@ -116,7 +110,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Pet-friendly rooms"
@@ -125,7 +119,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Room service"
@@ -134,7 +128,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Business center"
@@ -143,7 +137,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  value: 1
+                  value: "1"
               - column:
                   name: amenity
                   value: "Meeting rooms"
