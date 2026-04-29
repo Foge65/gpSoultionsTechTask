@@ -9,6 +9,7 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelSummaryDto;
+import tech.task.gpsolutions.dto.SaveHotelRequestDto;
 import tech.task.gpsolutions.entity.AddressEntity;
 import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.entity.embedded.ArrivalTime;
@@ -171,5 +172,53 @@ class HotelServiceTest {
         );
         Assertions.assertEquals("+375 17 309-80-00", hotelEntity.getContact().getPhone());
         Assertions.assertEquals("220004", hotelEntity.getAddress().getPostCode());
+    }
+
+    @Test
+    void saveHotel() {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setId(1L);
+        hotelEntity.setName("DoubleTree by Hilton Minsk");
+        hotelEntity.setDescription("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...");
+        hotelEntity.setBrand("Hilton");
+
+        AddressEntity addressEntity = new AddressEntity();
+        addressEntity.setId(1L);
+        addressEntity.setHouseNumber(9);
+        addressEntity.setStreet("Pobediteley Avenue");
+        addressEntity.setCity("Minsk");
+        addressEntity.setCountry("Belarus");
+        addressEntity.setPostCode("220004");
+        hotelEntity.setAddress(addressEntity);
+
+        Contact contact = new Contact();
+        contact.setPhone("+375 17 309-80-00");
+        contact.setEmail("doubletreeminsk.info@hilton.com");
+        hotelEntity.setContact(contact);
+
+        ArrivalTime arrivalTime = new ArrivalTime();
+        arrivalTime.setCheckIn("14:00");
+        arrivalTime.setCheckOut("12:00");
+        hotelEntity.setArrivalTime(arrivalTime);
+
+        SaveHotelRequestDto requestDto = new SaveHotelRequestDto(
+                hotelEntity.getName(),
+                hotelEntity.getDescription(),
+                hotelEntity.getBrand(),
+                hotelEntity.getAddress(),
+                hotelEntity.getContact(),
+                hotelEntity.getArrivalTime()
+        );
+
+        Mockito.when(repository.save(Mockito.any(HotelEntity.class))).thenReturn(hotelEntity);
+
+        HotelSummaryDto hotelSummaryDto = service.saveHotel(requestDto);
+
+        Mockito.verify(repository, Mockito.times(1)).save(Mockito.any(HotelEntity.class));
+        Assertions.assertEquals(1L, hotelSummaryDto.id());
+        Assertions.assertEquals("DoubleTree by Hilton Minsk", hotelSummaryDto.name());
+        Assertions.assertEquals("220004", hotelEntity.getAddress().getPostCode());
+        Assertions.assertEquals("14:00", hotelEntity.getArrivalTime().getCheckIn());
+        Assertions.assertEquals("doubletreeminsk.info@hilton.com", hotelEntity.getContact().getEmail());
     }
 }

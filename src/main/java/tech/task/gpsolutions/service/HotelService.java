@@ -2,8 +2,10 @@ package tech.task.gpsolutions.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelSummaryDto;
+import tech.task.gpsolutions.dto.SaveHotelRequestDto;
 import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 import tech.task.gpsolutions.util.DtoMapper;
@@ -40,5 +42,18 @@ public class HotelService {
         return hotels.stream()
                 .map(DtoMapper::hotelEntityToDto)
                 .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public HotelSummaryDto saveHotel(SaveHotelRequestDto requestDto) {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setName(requestDto.name());
+        hotelEntity.setDescription(requestDto.description());
+        hotelEntity.setBrand(requestDto.brand());
+        hotelEntity.setAddress(requestDto.addressEntity());
+        hotelEntity.setContact(requestDto.contacts());
+        hotelEntity.setArrivalTime(requestDto.arrivalTime());
+
+        return DtoMapper.hotelEntityToDto(repository.save(hotelEntity));
     }
 }

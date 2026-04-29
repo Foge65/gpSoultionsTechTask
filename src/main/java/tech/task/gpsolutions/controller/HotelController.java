@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelSummaryDto;
+import tech.task.gpsolutions.dto.SaveHotelRequestDto;
 import tech.task.gpsolutions.service.HotelService;
 
 import java.util.List;
@@ -32,5 +33,10 @@ public class HotelController {
                                                              @RequestParam(required = false) String country,
                                                              @RequestParam(required = false) List<String> amenities) {
         return ResponseEntity.ok(service.searchHotels(name, brand, city, country, amenities));
+    }
+
+    @PostMapping("/hotels")
+    public ResponseEntity<HotelSummaryDto> saveHotel(@RequestBody SaveHotelRequestDto requestDto) {
+        return ResponseEntity.ok(service.saveHotel(requestDto));
     }
 }

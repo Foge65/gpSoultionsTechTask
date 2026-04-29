@@ -11,10 +11,13 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import tech.task.gpsolutions.dto.HotelDetailsDto;
 import tech.task.gpsolutions.dto.HotelSummaryDto;
+import tech.task.gpsolutions.dto.SaveHotelRequestDto;
 import tech.task.gpsolutions.entity.AddressEntity;
+import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.entity.embedded.ArrivalTime;
 import tech.task.gpsolutions.entity.embedded.Contact;
 import tech.task.gpsolutions.service.HotelService;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -138,5 +141,41 @@ public class HotelControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$").isArray())
                 .andExpect(MockMvcResultMatchers.jsonPath("$.length()").value(1))
                 .andExpect(MockMvcResultMatchers.jsonPath("$[0].address").value("9 Pobediteley Avenue, Minsk, 220004, Belarus"));
+    }
+
+    @Test
+    void saveHotel() throws Exception {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setId(1L);
+        hotelEntity.setName("DoubleTree by Hilton Minsk");
+        hotelEntity.setDescription("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...");
+        hotelEntity.setBrand("Hilton");
+
+        SaveHotelRequestDto requestDto = new SaveHotelRequestDto(
+                hotelEntity.getName(),
+                hotelEntity.getDescription(),
+                hotelEntity.getBrand(),
+                hotelEntity.getAddress(),
+                hotelEntity.getContact(),
+                hotelEntity.getArrivalTime()
+        );
+
+        HotelSummaryDto responseDto = new HotelSummaryDto(
+                1L,
+                "DoubleTree by Hilton Minsk",
+                "The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...",
+                "9 Pobediteley Avenue, Minsk, 220004, Belarus",
+                "+375 17 309-80-00"
+        );
+
+        Mockito.when(service.saveHotel(Mockito.any(SaveHotelRequestDto.class))).thenReturn(responseDto);
+
+        mvc.perform(MockMvcRequestBuilders.post("/property-view/hotels")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(requestDto))
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$").isMap())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.address").value("9 Pobediteley Avenue, Minsk, 220004, Belarus"));
     }
 }

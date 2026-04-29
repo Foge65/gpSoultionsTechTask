@@ -23,7 +23,7 @@ public class HotelEntity {
     @Column
     private String description;
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "address_id")
     private AddressEntity address;
 
