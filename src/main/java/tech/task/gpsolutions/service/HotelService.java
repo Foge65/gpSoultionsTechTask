@@ -24,8 +24,7 @@ public class HotelService {
     }
 
     public HotelDetailsDto getHotelById(Long id) {
-        HotelEntity hotelEntity = repository.findHotelEntityById(id);
-        return DtoMapper.hotelEntityToDetailsDto(hotelEntity);
+        return DtoMapper.hotelEntityToDetailsDto(repository.findById(id).orElseThrow());
     }
 
     public List<HotelSummaryDto> searchHotels(String name, String brand, String city,

@@ -1,6 +1,5 @@
 package tech.task.gpsolutions.repository;
 
-import org.jspecify.annotations.NullMarked;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,11 +10,6 @@ import java.util.List;
 
 @Repository
 public interface HotelH2Repository extends JpaRepository<HotelEntity, Long> {
-
-    @NullMarked
-    List<HotelEntity> findAll();
-
-    HotelEntity findHotelEntityById(Long id);
 
     @Query("SELECT DISTINCT h FROM HotelEntity h " +
             "JOIN h.amenities a " +

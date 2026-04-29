@@ -16,6 +16,7 @@ import tech.task.gpsolutions.entity.embedded.Contact;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 class HotelServiceTest {
@@ -94,12 +95,12 @@ class HotelServiceTest {
                 "Meeting rooms");
         hotelEntity.setAmenities(amenities);
 
-        Mockito.when(repository.findHotelEntityById(hotelEntity.getId())).thenReturn(hotelEntity);
+        Mockito.when(repository.findById(hotelEntity.getId())).thenReturn(Optional.of(hotelEntity));
 
         HotelDetailsDto dto = service.getHotelById(1L);
 
         Assertions.assertEquals(1, hotelEntity.getId());
-        Mockito.verify(repository, Mockito.times(1)).findHotelEntityById(1L);
+        Mockito.verify(repository, Mockito.times(1)).findById(1L);
         Assertions.assertEquals(1, dto.id());
         Assertions.assertEquals("DoubleTree by Hilton Minsk", dto.name());
         Assertions.assertEquals("The DoubleTree by Hilton Hotel Minsk offers 193 luxurious rooms in the Belorussian capital and stunning views of Minsk city from the hotel's 20th floor ...", dto.description());
