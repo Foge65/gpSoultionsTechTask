@@ -178,4 +178,22 @@ public class HotelControllerTest {
                 .andExpect(MockMvcResultMatchers.jsonPath("$").isMap())
                 .andExpect(MockMvcResultMatchers.jsonPath("$.address").value("9 Pobediteley Avenue, Minsk, 220004, Belarus"));
     }
+
+    @Test
+    void addAmenitiesToHotel() throws Exception {
+        List<String> newAmenities = List.of(
+                "Concierge",
+                "On-site restaurant",
+                "Fitness center",
+                "Pet-friendly rooms"
+        );
+
+        mvc.perform(MockMvcRequestBuilders.post("/property-view/hotels/{id}/amenities", 1L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(new ObjectMapper().writeValueAsString(newAmenities))
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(MockMvcResultMatchers.status().isNoContent());
+
+        Mockito.verify(service).addAmenitiesToHotel(1L, newAmenities);
+    }
 }

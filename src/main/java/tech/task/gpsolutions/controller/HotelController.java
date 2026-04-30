@@ -39,4 +39,10 @@ public class HotelController {
     public ResponseEntity<HotelSummaryDto> saveHotel(@RequestBody SaveHotelRequestDto requestDto) {
         return ResponseEntity.ok(service.saveHotel(requestDto));
     }
+
+    @PostMapping("/hotels/{id}/amenities")
+    public ResponseEntity<Void> addAmenitiesToHotel(@PathVariable Long id, @RequestBody List<String> amenities) {
+        service.addAmenitiesToHotel(id, amenities);
+        return ResponseEntity.noContent().build();
+    }
 }

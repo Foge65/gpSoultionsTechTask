@@ -10,7 +10,9 @@ import tech.task.gpsolutions.entity.HotelEntity;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 import tech.task.gpsolutions.util.DtoMapper;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -55,5 +57,17 @@ public class HotelService {
         hotelEntity.setArrivalTime(requestDto.arrivalTime());
 
         return DtoMapper.hotelEntityToDto(repository.save(hotelEntity));
+    }
+
+    @Transactional
+    public void addAmenitiesToHotel(Long hotelId, List<String> newAmenities) {
+        Optional<HotelEntity> hotel = repository.findById(hotelId);
+        if (hotel.isPresent()) {
+            HotelEntity hotelEntity = hotel.orElseThrow();
+            ArrayList<String> currentAmenities = new ArrayList<>(hotelEntity.getAmenities());
+            currentAmenities.addAll(newAmenities);
+            hotelEntity.setAmenities(currentAmenities);
+            repository.save(hotelEntity);
+        }
     }
 }

@@ -221,4 +221,34 @@ class HotelServiceTest {
         Assertions.assertEquals("14:00", hotelEntity.getArrivalTime().getCheckIn());
         Assertions.assertEquals("doubletreeminsk.info@hilton.com", hotelEntity.getContact().getEmail());
     }
+
+    @Test
+    void addAmenitiesToHotel() {
+        HotelEntity hotelEntity = new HotelEntity();
+        hotelEntity.setId(1L);
+
+        List<String> amenities = List.of(
+                "Free parking",
+                "Free WiFi",
+                "Room service",
+                "Business center",
+                "Meeting rooms",
+                "Non-smoking rooms");
+        hotelEntity.setAmenities(amenities);
+
+        Mockito.when(repository.findById(1L)).thenReturn(Optional.of(hotelEntity));
+        Mockito.when(repository.save(Mockito.any(HotelEntity.class))).thenReturn(hotelEntity);
+
+        Assertions.assertEquals(6, hotelEntity.getAmenities().size());
+
+        List<String> newAmenities = List.of(
+                "Concierge",
+                "On-site restaurant",
+                "Fitness center",
+                "Pet-friendly rooms"
+        );
+        service.addAmenitiesToHotel(hotelEntity.getId(), newAmenities);
+
+        Assertions.assertEquals(10, hotelEntity.getAmenities().size());
+    }
 }
