@@ -17,6 +17,7 @@ import tech.task.gpsolutions.entity.embedded.Contact;
 import tech.task.gpsolutions.repository.HotelH2Repository;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
@@ -250,5 +251,39 @@ class HotelServiceTest {
         service.addAmenitiesToHotel(hotelEntity.getId(), newAmenities);
 
         Assertions.assertEquals(10, hotelEntity.getAmenities().size());
+    }
+
+    @Test
+    void histograms_shouldReturnCities() {
+        List<Object[]> cities = List.of(
+                new Object[]{"Minsk", 1},
+                new Object[]{"Moskow", 2},
+                new Object[]{"Mogilev", 1}
+        );
+
+        Mockito.when(repository.countByBrand()).thenReturn(cities);
+
+        Map<String, Integer> result = service.getHistogram("brand");
+
+        Assertions.assertEquals(3, result.size());
+        Assertions.assertEquals(1, result.get("Minsk"));
+        Assertions.assertEquals(1, result.get("Mogilev"));
+    }
+
+    @Test
+    void histograms_shouldReturnAmenities() {
+        List<Object[]> amenities = List.of(
+                new Object[]{"Free parking", 1},
+                new Object[]{"Free WiFi", 20},
+                new Object[]{"Fitness center", 1}
+        );
+
+        Mockito.when(repository.countByAmenities()).thenReturn(amenities);
+
+        Map<String, Integer> result = service.getHistogram("amenities");
+
+        Assertions.assertEquals(3, result.size());
+        Assertions.assertEquals(1, result.get("Free parking"));
+        Assertions.assertEquals(20, result.get("Free WiFi"));
     }
 }

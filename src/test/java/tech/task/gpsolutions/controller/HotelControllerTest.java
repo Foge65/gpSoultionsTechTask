@@ -20,6 +20,7 @@ import tech.task.gpsolutions.service.HotelService;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
+import java.util.Map;
 
 @WebMvcTest(HotelController.class)
 public class HotelControllerTest {
@@ -195,5 +196,36 @@ public class HotelControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isNoContent());
 
         Mockito.verify(service).addAmenitiesToHotel(1L, newAmenities);
+    }
+
+    @Test
+    void histograms_shouldReturnCities() throws Exception {
+        Map<String, Integer> cities = Map.of(
+                "Minsk", 1,
+                "Moscow", 2,
+                "Mogilev", 1
+        );
+
+        Mockito.when(service.getHistogram("city")).thenReturn(cities);
+
+        mvc.perform(MockMvcRequestBuilders.get("/property-view/histogram/city"))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.Minsk").value(1))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.Mogilev").value(1));
+    }
+
+    @Test
+    void histograms_shouldReturnAmenities() throws Exception {
+        Map<String, Integer> amenities = Map.of(
+                "Free parking", 1,
+                "Free WiFi", 20,
+                "Fitness center", 1
+        );
+
+        Mockito.when(service.getHistogram("amenities")).thenReturn(amenities);
+
+        mvc.perform(MockMvcRequestBuilders.get("/property-view/histogram/amenities"))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.['Free WiFi']").value(20));
     }
 }

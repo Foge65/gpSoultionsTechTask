@@ -9,6 +9,7 @@ import tech.task.gpsolutions.dto.SaveHotelRequestDto;
 import tech.task.gpsolutions.service.HotelService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/property-view")
@@ -44,5 +45,10 @@ public class HotelController {
     public ResponseEntity<Void> addAmenitiesToHotel(@PathVariable Long id, @RequestBody List<String> amenities) {
         service.addAmenitiesToHotel(id, amenities);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/histogram/{param}")
+    public ResponseEntity<Map<String, Integer>> getHistogram(@PathVariable String param) {
+        return ResponseEntity.ok(service.getHistogram(param));
     }
 }

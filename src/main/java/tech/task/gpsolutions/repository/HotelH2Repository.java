@@ -25,4 +25,16 @@ public interface HotelH2Repository extends JpaRepository<HotelEntity, Long> {
             @Param("country") String country,
             @Param("amenities") List<String> amenities
     );
+
+    @Query("SELECT h.brand, COUNT(h) FROM HotelEntity h GROUP BY h.brand")
+    List<Object[]> countByBrand();
+
+    @Query("SELECT h.address.city, COUNT(h) FROM HotelEntity h GROUP BY h.address.city")
+    List<Object[]> countByCity();
+
+    @Query("SELECT h.address.country, COUNT(h) FROM HotelEntity h GROUP BY h.address.country")
+    List<Object[]> countByCountry();
+
+    @Query("SELECT a, COUNT(h) FROM HotelEntity h JOIN h.amenities a GROUP BY a")
+    List<Object[]> countByAmenities();
 }

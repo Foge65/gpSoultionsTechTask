@@ -12,6 +12,7 @@ import tech.task.gpsolutions.util.DtoMapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -69,5 +70,20 @@ public class HotelService {
             hotelEntity.setAmenities(currentAmenities);
             repository.save(hotelEntity);
         }
+    }
+
+    public Map<String, Integer> getHistogram(String param) {
+        List<Object[]> result = switch (param.toLowerCase()) {
+            case "brand" -> repository.countByBrand();
+            case "city" -> repository.countByCity();
+            case "country" -> repository.countByCountry();
+            case "amenities" -> repository.countByAmenities();
+            default -> throw new IllegalArgumentException("Unsupported param: " + param);
+        };
+
+        return result.stream()
+                .collect(Collectors.toMap(
+                        r -> (String) r[0],
+                        r -> (Integer) r[1]));
     }
 }
